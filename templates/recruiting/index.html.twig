@@ -23,6 +23,42 @@
                 </strong>
             </div>
         </noscript>
-        <div id="recruiting"></div>
+        {# Server-rendered fallback for crawlers; Vue replaces it on mount. #}
+        <div id="recruiting">
+            <div class="rec-page">
+                <div class="rec-toolbar">
+                    <h1 class="rec-toolbar-title">Deutsche Freispieler</h1>
+                </div>
+                <div class="rec-content">
+                    <table class="recruiting-table">
+                        <thead>
+                            <tr>
+                                {% for header in ['Nickname', 'Battles', 'Winrate', 'WN8', 'Global Rating', 'Avg XP', 'Tier X', 'Tier 8', 'Tier 6', 'Batt. 7d', 'Batt. 14d', 'Batt. 30d'] %}
+                                    <th>{{ header }}</th>
+                                {% endfor %}
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for player in playersData.member|default([]) %}
+                                <tr class="player-row">
+                                    <td class="td-nickname">{{ player.nickname|default('') }}</td>
+                                    <td>{{ player.battles_all|default('-') }}</td>
+                                    <td>{{ player.winrate is not empty ? (player.winrate|number_format(2)) ~ '%' : '-' }}</td>
+                                    <td>{{ player.wn8|default(0)|round }}</td>
+                                    <td>{{ player.global_rating|default('') }}</td>
+                                    <td>{{ player.avg_xp|default('-') }}</td>
+                                    <td>{{ player.tier_10|default('') }}</td>
+                                    <td>{{ player.tier_8|default('') }}</td>
+                                    <td>{{ player.tier_6|default('') }}</td>
+                                    <td>{{ player.battles_7_days|default('-') }}</td>
+                                    <td>{{ player.battles_14_days|default('-') }}</td>
+                                    <td>{{ player.battles_30_days|default('-') }}</td>
+                                </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
     </main>
 {% endblock %}
