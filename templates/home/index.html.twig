@@ -2,6 +2,20 @@
 
 {% block title %}PBSJ | STAT - World of Tanks Statistiken{% endblock %}
 
+{% block description %}PBSJ Stat: Statistiken und Analysen für World of Tanks – Spielerabgänge, Clan-Rekrutierung, Pinnwand und Tankopedia für die deutschsprachige Community.{% endblock %}
+
+{% block meta %}
+    <script type="application/ld+json">
+        {{ {
+            '@context': 'https://schema.org',
+            '@type': 'WebSite',
+            'name': 'PBSJ Community',
+            'url': absolute_url(path('app_home')),
+            'inLanguage': 'de'
+        }|json_encode(constant('JSON_UNESCAPED_SLASHES') b-or constant('JSON_HEX_TAG'))|raw }}
+    </script>
+{% endblock %}
+
 {% block stylesheets %}
     {{ parent() }}
     {{ encore_entry_link_tags('home') }}

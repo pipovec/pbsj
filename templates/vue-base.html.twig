@@ -6,10 +6,11 @@
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="author" content="Boris Fekar">
     <meta name="email" content="info@fpcstat.cz">
-    <meta name="description" content="Alle Infos zu Clan-Abgängen in World of Tanks: Unser Portal bietet dir einen umfassenden Überblick über die aktuelle Situation in der deutschen World of Tanks-Community. Finde Statistiken, Spielerprofile und vieles mehr.">
+    <meta name="description" content="{% block description %}Alle Infos zu Clan-Abgängen in World of Tanks: Unser Portal bietet dir einen umfassenden Überblick über die aktuelle Situation in der deutschen World of Tanks-Community. Finde Statistiken, Spielerprofile und vieles mehr.{% endblock %}">
     <meta name="google-site-verification" content="Zj-ImjHS46hTS5AtXCBxovl5UbXSDDBECNrygomGq1Q"/>
     {% block meta %}{% endblock %}
     <title>{% block title %}PBSJ | STAT{% endblock %}</title>
+    {% include '_seo.html.twig' with {title: block('title'), description: block('description')} only %}
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Crimson+Pro:wght@200;300;400;500&display=swap">

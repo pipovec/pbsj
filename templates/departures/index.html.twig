@@ -2,9 +2,7 @@
 
 {% block title %}Spielerabgänge - PBSJ Community{% endblock %}
 
-{% block meta %}
-    <meta name="description" content="Statistiken zu Spielerabgängen in World of Tanks - PBSJ Community Analysen">
-{% endblock %}
+{% block description %}Statistiken zu Spielerabgängen in World of Tanks - PBSJ Community Analysen{% endblock %}
 
 {% block stylesheets %}
     {{ parent() }}
@@ -24,6 +22,35 @@
                 </strong>
             </div>
         </noscript>
-        <div id="departures" data-players="{{ players }}"></div>
+        {# Server-rendered fallback for crawlers; Vue replaces it on mount. #}
+        <div id="departures" data-players="{{ players }}">
+            <div class="departures-page">
+                <div class="toolbar">
+                    <h1 class="toolbar-title">Die heutigen Spielerabgänge</h1>
+                    <div class="toolbar-stats">
+                        <span>Spieler: <strong>{{ playersData.totalItems ?? playersData.member|default([])|length }}</strong></span>
+                    </div>
+                </div>
+                <div class="dep-grid">
+                    {% for player in playersData.member|default([]) %}
+                        {% set wn8 = player.wn8|default(0) %}
+                        {% set color = wn8 < 450 ? 'grey' : wn8 < 650 ? '#e50000' : wn8 < 850 ? '#cd3333' : wn8 < 1050 ? '#d77900' : wn8 < 1250 ? '#d7b600' : wn8 < 1400 ? '#6d9251' : wn8 < 1600 ? '#4c762e' : wn8 < 2000 ? '#46a892' : wn8 < 2450 ? '#4a92b7' : wn8 < 2850 ? '#83579d' : '#5a3175' %}
+                        <div class="dep-card" style="background-color: {{ color }}">
+                            <div class="dep-card-top">
+                                <div class="dep-emblem-wrap">
+                                    <div class="dep-clan-abbr">{{ player.abbreviation|default('') }}</div>
+                                </div>
+                                <div class="dep-nickname">{{ player.nickname|default('') }}</div>
+                            </div>
+                            <hr class="dep-divider">
+                            <div class="dep-card-stats">
+                                <span>battles: <strong>{{ player.battles|default(0) }}</strong></span>
+                                <span>wn8: <strong>{{ wn8|round }}</strong></span>
+                            </div>
+                        </div>
+                    {% endfor %}
+                </div>
+            </div>
+        </div>
     </main>
 {% endblock %}

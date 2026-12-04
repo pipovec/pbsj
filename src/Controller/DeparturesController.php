@@ -41,8 +41,11 @@ final class DeparturesController extends AbstractController
             $item->tag('app_departures');
             $item->expiresAfter(600);
 
+            $players = $this->getPlayers();
+
             return $this->render('departures/index.html.twig', [
-                'players' => $this->getPlayers()
+                'players' => $players,
+                'playersData' => json_decode($players, true) ?: [],
             ]);
         });
 
