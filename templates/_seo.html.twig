@@ -1,0 +1,12 @@
+{# Shared SEO tags. Expects: title, description. #}
+<link rel="canonical" href="{{ absolute_url(app.request.pathInfo) }}">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="PBSJ Community">
+<meta property="og:locale" content="de_DE">
+<meta property="og:title" content="{{ title|striptags }}">
+<meta property="og:description" content="{{ description|striptags }}">
+<meta property="og:url" content="{{ absolute_url(app.request.pathInfo) }}">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="{{ title|striptags }}">
+<meta name="twitter:description" content="{{ description|striptags }}">
