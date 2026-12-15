@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "0d9a3939732ae0cd4179756ba91a37c2",
+    "content-hash": "2cad04835ca7f8f3aaf7aaa5818a9197",
     "packages": [
         {
             "name": "doctrine/deprecations",
@@ -2820,16 +2820,16 @@
         },
         {
             "name": "symfony/intl",
-            "version": "v8.1.12",
+            "version": "v8.2.1",
             "source": {
                 "type": "git",
                 "url": "https://github.com/symfony/intl.git",
-                "reference": "227c7412a581e9d2b2f3647c59c9874e1b48be7a"
+                "reference": "f96f1dd7c7ac3052622d0b74b8c2e4d5b81c2e0a"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/symfony/intl/zipball/227c7412a581e9d2b2f3647c59c9874e1b48be7a",
-                "reference": "227c7412a581e9d2b2f3647c59c9874e1b48be7a",
+                "url": "https://api.github.com/repos/symfony/intl/zipball/f96f1dd7c7ac3052622d0b74b8c2e4d5b81c2e0a",
+                "reference": "f96f1dd7c7ac3052622d0b74b8c2e4d5b81c2e0a",
                 "shasum": ""
             },
             "require": {
@@ -2885,7 +2885,7 @@
                 "localization"
             ],
             "support": {
-                "source": "https://github.com/symfony/intl/tree/v8.1.12"
+                "source": "https://github.com/symfony/intl/tree/v8.2.1"
             },
             "funding": [
                 {
@@ -2905,7 +2905,7 @@
                     "type": "tidelift"
                 }
             ],
-            "time": "2026-11-23T09:20:57+00:00"
+            "time": "2026-11-28T16:34:09+00:00"
         },
         {
             "name": "symfony/mailer",
